@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"> 
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مكتبة دانية</title>
+
+<meta name="description" content="مكتبة دانية: منصة إلكترونية تقدم خدمات الاستنساخ، القرطاسية، وطباعة التقارير والبحوث بأحدث التقنيات.">
+<link rel="stylesheet" href="style.css">
+<style>
+    /* حل مؤقت وإجباري لضمان ظهور العنوان */
+    .title {
+        margin-top: 150px !important; 
+        color: var(--primary-red) !important;
+        display: block !important;
+        visibility: visible !important;
+    }
+</style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="navbar-container">
+                <a href="#" class="site-logo">مكتبة دانية</a> <!-- شعار الموقع في شريط التنقل -->
+                <button class="hamburger-menu" aria-label="Toggle navigation">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+                <ul id="navLinks" class="nav-links"> <!-- تم إضافة ID و class جديد -->
+                    <li><a href="#">الرئيسية</a></li>
+                    <li><a href="#">خدماتنا</a></li>
+                    <li><a href="#">من نحن</a></li>
+                    <li><a href="#">اتصل بنا</a></li>
+                </ul>
+            </div>
+        </nav>
+        <h1 class="title">مكتبة دانية</h1>
+        <h2 class="subtitle">منصة الكترونيه تقدم خدمات مكتبيه كالاستنساخ و القرطاسيه وطباعة التقاير والبحوث</h2>
+    </header>
+
+    <main>
+        <section>
+            <h3 class="services-heading">خدماتنا</h3>
+            <p class="description">تقدم مكتبة دانية خدمات متعددة تشمل الاستنساخ، القرطاسية، وطباعة التقارير والبحوث. نحن نسعى لتوفير بيئة مريحة ومجهزة بأحدث التقنيات لتلبية احتياجات عملائنا.</p>
+            <div class="image-grid">
+                <img src="malk/download.webp" alt="طابعة لخدمات الاستنساخ والطباعة"/>
+                <img src="malk/IMG_2738.webp" alt="حاملات بطاقات تعريفية وأربطة"/>
+                <img src="malk/IMG_6677_e87b948b-73ad-4d71-8e0c-1d764d84dff6.webp" alt="دباسات مكتبية متنوعة"/>
+                <img src="malk/IMG_8655_3.webp" alt="أطقم أدوات هندسية ومساطر"/>
+            </div>
+        </section>
+    </main>
+
+    <!-- زر العودة للأعلى -->
+    <button id="backToTop" title="العودة للأعلى">↑</button>
+
+    <!-- Lightbox Structure -->
+    <div id="lightbox-overlay">
+        <div id="lightbox-content">
+            <img id="lightbox-image" src="" alt="">
+            <span id="lightbox-close">&times;</span>
+        </div>
+    </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const backToTopBtn = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            
+            // التحكم في شفافية شريط التنقل
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            // إظهار/إخفاء زر العودة للأعلى بعد التمرير لمسافة 300 بكسل
+            if (window.scrollY > 300) {
+                backToTopBtn.style.display = "block";
+            } else {
+                backToTopBtn.style.display = "none";
+            }
+        });
+
+        // تفعيل خاصية الصعود السلس عند الضغط على الزر
+        backToTopBtn.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Hamburger menu functionality
+        const hamburgerMenu = document.querySelector('.hamburger-menu');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburgerMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            hamburgerMenu.classList.toggle('active');
+        });
+        // مراقبة ظهور الصور في الشبكة
+        const observerOptions = {
+            threshold: 0.1 // تفعيل الحركة عند ظهور 10% من الصورة
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('appear');
+                    observer.unobserve(entry.target); // التوقف عن المراقبة بعد الظهور الأول
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.image-grid img').forEach(img => {
+            observer.observe(img);
+        });
+
+        // Lightbox functionality
+        const lightboxOverlay = document.getElementById('lightbox-overlay');
+        const lightboxImage = document.getElementById('lightbox-image');
+        const lightboxClose = document.getElementById('lightbox-close');
+        const imageGridImages = document.querySelectorAll('.image-grid img');
+
+        const toggleLightbox = (show) => {
+            console.log('toggleLightbox called with show:', show);
+            lightboxOverlay.classList.toggle('active', show);
+            // منع تمرير الصفحة عند فتح النافذة المنبثقة
+            document.body.style.overflow = show ? 'hidden' : '';
+        };
+
+        imageGridImages.forEach(img => {
+            img.addEventListener('click', () => {
+                toggleLightbox(true);
+                lightboxImage.src = img.src;
+                lightboxImage.alt = img.alt;
+            });
+        });
+
+        lightboxClose.addEventListener('click', () => toggleLightbox(false));
+        lightboxOverlay.addEventListener('click', (e) => {
+            if (e.target === lightboxOverlay) {
+                toggleLightbox(false);
+            }
+        });
+    });
+</script>
+</body>
+</html>

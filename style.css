@@ -1,0 +1,308 @@
+:root {
+    --primary-blue: rgb(0, 28, 128);
+    --primary-red: rgb(202, 30, 30);
+    --navbar-bg: rgba(0, 28, 128, 0.8);
+    --transition-speed: 0.3s;
+    --shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+html {
+    overflow-y: scroll; /* يضمن ظهور شريط التمرير الجانبي دائماً */
+}
+body {
+    margin: 0;
+    padding-top: 0; /* سنعتمد على الهامش الخاص بالعنوان بدلاً من الـ body */
+    font-family: Arial, sans-serif;
+}
+/* تنسيقات شريط التنقل */
+.navbar {
+    background-color: var(--primary-blue);
+    padding: 15px 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    position: fixed;
+    top: 0; /* استخدام top للضمان */
+    right: 0;
+    left: 0;
+    z-index: 1000;
+    transition: background-color var(--transition-speed) ease, backdrop-filter var(--transition-speed) ease;
+}
+.navbar-container {
+    display: flex;
+    justify-content: space-between; /* توزيع العناصر على الأطراف */
+    align-items: center;
+    max-width: 1200px; /* تحديد أقصى عرض للحاوية */
+    margin: 0 auto; /* توسيط الحاوية */
+    padding: 0 20px; /* مسافة داخلية من الجوانب */
+}
+.site-logo {
+    color: white;
+    text-decoration: none;
+    font-size: 24px;
+    font-weight: bold;
+}
+.navbar.scrolled {
+    background-color: var(--navbar-bg); /* لون أزرق شفاف */
+    backdrop-filter: blur(10px); /* تأثير تغبيش خلف القائمة */
+}
+/* قائمة الروابط */
+.nav-links { /* تم تغيير المحدد من .navbar ul */
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+}
+.nav-links li a { /* تم تغيير المحدد من .navbar a */
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    transition: color var(--transition-speed);
+}
+.nav-links li a:hover { /* تم تغيير المحدد من .navbar a:hover */
+    color: var(--primary-red);
+}
+
+/* زر الهامبرغر (مخفي افتراضياً على الشاشات الكبيرة) */
+.hamburger-menu {
+    display: none; /* مخفي افتراضياً */
+    flex-direction: column;
+    justify-content: space-around;
+    width: 30px;
+    height: 25px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 1001; /* لضمان ظهوره فوق القائمة عند الفتح */
+}
+.hamburger-menu:focus {
+    outline: none;
+}
+.hamburger-menu .bar {
+    width: 100%;
+    height: 3px;
+    background-color: white;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+/* تأثيرات زر الهامبرغر عند التفعيل */
+.hamburger-menu.active .bar:nth-child(1) {
+    transform: translateY(11px) rotate(45deg);
+}
+.hamburger-menu.active .bar:nth-child(2) {
+    opacity: 0;
+}
+.hamburger-menu.active .bar:nth-child(3) {
+    transform: translateY(-11px) rotate(-45deg);
+}
+
+.title {
+    color: var(--primary-red);
+    font-size: 30px;
+    text-align: center;
+    margin-top: 150px; /* زيادة المسافة للتأكد من تخطي الـ Navbar */
+    display: block; /* لضمان قبول الهوامش */
+}
+.subtitle {
+    color: var(--primary-blue);
+    font-size: 20px;
+    text-align: center;
+}
+.description {
+    text-align: start;
+    color: var(--primary-blue);
+    font-size: 20px; 
+}
+.services-heading {
+    color: rgb(215, 18, 84);
+    text-align: start;
+    font-size: 25px;
+}
+.image-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 20px 0;
+}
+.image-grid img {
+    width: 100%;
+    height: 250px; /* توحيد الارتفاع لجميع الصور لشكل متناسق */
+    object-fit: cover; /* يمنع تشوه الصور عند تغيير حجمها */
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    /* إعدادات حركة الظهور */
+    opacity: 0;
+    transform: translateY(20px);
+    transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), opacity 0.6s ease-out, box-shadow 0.4s ease, filter 0.4s ease;
+}
+.image-grid img.appear {
+    opacity: 1;
+    transform: translateY(0);
+}
+.image-grid img:hover {
+    transform: translateY(-10px) scale(1.05); /* رفع الصورة وتكبيرها بنسبة 5% */
+    box-shadow: 0 15px 30px rgba(0,0,0,0.4); /* جعل الظل أعمق وأكبر */
+    filter: brightness(1.1); /* زيادة سطوع الصورة قليلاً */
+}
+/* تنسيق زر العودة للأعلى */
+#backToTop {
+    display: none; /* مخفي افتراضياً */
+    position: fixed;
+    bottom: 30px;
+    inset-inline-end: 30px;
+    z-index: 1001;
+    border: none;
+    outline: transparent;
+    background-color: var(--primary-red);
+    color: white;
+    cursor: pointer;
+    padding: 15px;
+    border-radius: 50%;
+    font-size: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    transition: background-color var(--transition-speed), transform var(--transition-speed);
+}
+#backToTop:hover {
+    background-color: var(--primary-blue);
+    transform: scale(1.1);
+}
+#backToTop:focus-visible {
+    outline: 2px solid var(--primary-blue);
+    outline-offset: 3px;
+}
+
+/* Lightbox Styles */
+#lightbox-overlay {
+    display: flex; /* نستخدم flex دائماً ونتحكم بالظهور عبر الشفافية */
+    opacity: 0;
+    visibility: hidden;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8); /* خلفية شبه شفافة */
+    z-index: 2000; /* تأكد من أنها تظهر فوق كل شيء */
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.4s ease, visibility 0s linear 0.4s; /* visibility تتغير بعد انتهاء opacity عند الإخفاء */
+}
+#lightbox-overlay.active {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.4s ease, visibility 0s linear 0s; /* visibility تتغير فوراً عند الإظهار */
+}
+#lightbox-content {
+    position: relative;
+    max-width: 90%;
+    max-height: 90%;
+    background-color: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: scale(0.7); /* تبدأ الصورة بحجم أصغر للحركة */
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+#lightbox-overlay.active #lightbox-content {
+    transform: scale(1); /* تكبير الصورة عند التفعيل */
+}
+#lightbox-image {
+    max-width: 100%;
+    max-height: 80vh; /* لتجنب تجاوز الصورة لحجم الشاشة */
+    display: block;
+    border-radius: 5px;
+}
+
+#lightbox-close {
+    position: absolute;
+    top: 10px;
+    inset-inline-end: 20px;
+    color: #fff; /* لون أبيض لزر الإغلاق */
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s ease, transform 0.3s ease;
+    background-color: rgba(0, 0, 0, 0.5); /* خلفية داكنة لزر الإغلاق */
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+#lightbox-close:hover {
+    color: rgb(202, 30, 30);
+    transform: scale(1.1);
+}
+
+/* استعلامات الوسائط للأجهزة اللوحية والهواتف */
+@media (max-width: 768px) {
+    .navbar-container {
+        padding: 0 15px; /* تقليل المسافة الداخلية على الجوال */
+    }
+    .site-logo {
+        font-size: 20px; /* تصغير حجم الشعار */
+    }
+    body {
+        padding-top: 0;
+    }
+    .title {
+        font-size: 24px;
+        margin-top: 110px; /* مسافة مخصصة للجوال */
+    }
+    .subtitle {
+        font-size: 18px;
+        padding: 0 10px;
+    }
+    .description {
+        font-size: 16px;
+        padding: 0 10px;
+    }
+    /* إظهار زر الهامبرغر وإخفاء قائمة الروابط الافتراضية */
+    .hamburger-menu {
+        display: flex; /* إظهار زر الهامبرغر */
+    }
+    .nav-links { /* إخفاء القائمة الافتراضية */
+        display: none;
+        flex-direction: column; /* عرض الروابط عمودياً */
+        position: absolute;
+        top: 100%; /* تظهر أسفل شريط التنقل */
+        inset-inline-start: 0;
+        width: 100%;
+        background-color: var(--primary-blue);
+        box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        padding: 10px 0;
+        transition: all 0.3s ease-in-out;
+        opacity: 0;
+        visibility: hidden;
+    }
+    .nav-links.active {
+        display: flex; /* إظهار القائمة عند تفعيلها */
+        opacity: 1;
+        visibility: visible;
+    }
+    .nav-links li {
+        text-align: center;
+        margin: 10px 0;
+    }
+    .nav-links li a {
+        font-size: 16px;
+    }
+    .image-grid {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 15px;
+        padding: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .image-grid {
+        grid-template-columns: 1fr; /* عرض صورة واحدة في الصف للشاشات الصغيرة جداً */
+    }
+}
